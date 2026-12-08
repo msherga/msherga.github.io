@@ -6,7 +6,6 @@
     ['reduceMotion', 'Reduce motion'],
   ];
   const root = document.documentElement;
-  const footer = document.querySelector('.site-footer .shell');
   const main = document.getElementById('main-content');
   let saved = {};
 
@@ -49,8 +48,36 @@
   status.setAttribute('role', 'status');
   fieldset.append(reset, status);
   disclosure.append(summary, fieldset);
-  if (footer) footer.append(disclosure);
-  else main.append(disclosure);
+  document.querySelector('.skip-link').after(disclosure);
+
+  disclosure.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && disclosure.open) {
+      disclosure.open = false;
+      summary.focus();
+      event.stopPropagation();
+    }
+  });
+
+  document.addEventListener('focusin', (event) => {
+    if (disclosure.contains(event.target)) return;
+    disclosure.open = false;
+    disclosure.classList.remove('accessibility-settings-start');
+    const focused = event.target.getBoundingClientRect();
+    const floating = disclosure.getBoundingClientRect();
+    if (focused.width > 0 && focused.height > 0 &&
+        focused.width < window.innerWidth * 0.7 &&
+        focused.right > floating.left && focused.left < floating.right &&
+        focused.bottom > floating.top && focused.top < floating.bottom) {
+      disclosure.classList.add('accessibility-settings-start');
+    }
+  });
+
+  document.addEventListener('click', (event) => {
+    if (!disclosure.open || disclosure.contains(event.target)) return;
+    const focusWasInside = disclosure.contains(document.activeElement);
+    disclosure.open = false;
+    if (focusWasInside) summary.focus({ preventScroll: true });
+  });
 
   function applyPreferences() {
     for (const input of inputs) {
