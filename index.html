@@ -37,7 +37,6 @@
 
     body {
       margin: 0;
-      min-width: 320px;
       color: var(--text);
       background:
         radial-gradient(circle at 12% 8%, rgba(89, 216, 255, 0.12), transparent 28rem),
@@ -45,7 +44,6 @@
         linear-gradient(180deg, #07101d 0%, #081321 48%, #07101d 100%);
       font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       line-height: 1.6;
-      overflow-x: hidden;
     }
 
     body::before {
@@ -67,7 +65,7 @@
 
     button,
     a {
-      -webkit-tap-highlight-color: transparent;
+      scroll-margin-block: 0.5rem;
     }
 
     .shell {
@@ -978,25 +976,14 @@
       text-decoration: none;
     }
 
-    .reveal {
-      opacity: 0;
-      transform: translateY(18px);
-      transition: opacity 550ms ease, transform 550ms ease;
-    }
-
-    .reveal.visible {
-      opacity: 1;
-      transform: none;
-    }
-
-    @media (max-width: 1100px) {
-      .menu-button {
+    @media (max-width: 68.75em) {
+      .menu-button:not([hidden]) {
         display: grid;
       }
 
       .nav-links {
         position: absolute;
-        top: 72px;
+        top: 100%;
         right: 18px;
         left: 18px;
         display: none;
@@ -1011,6 +998,18 @@
 
       .nav-links.open {
         display: flex;
+        max-height: 65vh;
+        overflow-y: auto;
+      }
+
+      .menu-button[hidden] + .nav-links {
+        display: flex;
+        position: static;
+        flex: 1 0 100%;
+      }
+
+      .nav-wrap {
+        flex-wrap: wrap;
       }
 
       .nav-links a {
@@ -1159,6 +1158,8 @@
       }
     }
   </style>
+  <link rel="stylesheet" href="accessibility.css">
+  <script src="accessibility.js" defer></script>
 </head>
 
 <body>
@@ -1166,12 +1167,12 @@
 
   <header class="site-header">
     <nav class="shell nav-wrap" aria-label="Primary navigation">
-      <a class="brand" href="#home" aria-label="Matt Sherga home">
+      <a class="brand" href="#home">
         <span class="brand-mark" aria-hidden="true">MS</span>
         <span>Matt Sherga</span>
       </a>
 
-      <button class="menu-button" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open navigation">
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Menu" hidden>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
           <path d="M4 7h16M4 12h16M4 17h16"></path>
         </svg>
@@ -1189,15 +1190,15 @@
     </nav>
   </header>
 
-  <main id="main-content">
-    <section class="shell hero" id="home">
+  <main id="main-content" tabindex="-1">
+    <section class="shell hero" id="home" tabindex="-1">
       <div class="hero-intro">
         <p class="eyebrow">Product ownership · Platform development · Systems engineering</p>
         <h1>Product delivery. <span class="gradient-text">Technical depth.</span></h1>
         <p class="hero-copy">Across more than eight years at Dell Technologies, my roles spanned product ownership, enterprise platform development, new product introduction, solution support, and global technical enablement. Explore my experience from either angle.</p>
       </div>
 
-      <div class="identity-grid" aria-label="Choose a career path">
+      <div class="identity-grid">
         <article class="identity-card reveal">
           <span class="identity-label">01 / Product &amp; delivery</span>
           <h2>From priorities to usable technical work.</h2>
@@ -1232,7 +1233,7 @@
       </div>
     </section>
 
-    <section class="section" id="about">
+    <section class="section" id="about" tabindex="-1">
       <div class="shell">
         <div class="section-heading reveal">
           <h2>Experience across products, platforms, and systems.</h2>
@@ -1256,7 +1257,7 @@
       </div>
     </section>
 
-    <section class="section" id="product-delivery">
+    <section class="section" id="product-delivery" tabindex="-1">
       <div class="shell">
         <div class="section-heading reveal">
           <p class="eyebrow">Product / project lens</p>
@@ -1305,7 +1306,7 @@
       </div>
     </section>
 
-    <section class="section" id="credentials">
+    <section class="section" id="credentials" tabindex="-1">
       <div class="shell">
         <div class="section-heading reveal">
           <h2>Credentials.</h2>
@@ -1314,9 +1315,8 @@
 
         <div class="credentials-grid">
           <article class="credential-card reveal">
-            <div class="credential-visual" aria-label="Dell EMC Information Storage and Management v3 Credly badge">
+            <div class="credential-visual" aria-hidden="true" inert>
               <div data-iframe-width="150" data-iframe-height="270" data-share-badge-id="3c5aec3c-bb10-4db1-bdf7-73cbfa8f26f7" data-share-badge-host="https://www.credly.com"></div>
-              <noscript><a href="https://www.credly.com/badges/3c5aec3c-bb10-4db1-bdf7-73cbfa8f26f7/public_url" target="_blank" rel="noopener noreferrer">View this verified Credly badge</a></noscript>
             </div>
             <div class="credential-copy">
               <span class="credential-label">Credly verified</span>
@@ -1375,7 +1375,7 @@
       </div>
     </section>
 
-    <section class="section" id="projects">
+    <section class="section" id="projects" tabindex="-1">
       <div class="shell">
         <div class="section-heading reveal">
           <h2>Selected technical work.</h2>
@@ -1414,7 +1414,7 @@
       </div>
     </section>
 
-    <section class="section" id="homelab">
+    <section class="section" id="homelab" tabindex="-1">
       <div class="shell">
         <div class="section-heading reveal">
           <p class="eyebrow">Inside my homelab</p>
@@ -1430,24 +1430,25 @@
         </div>
 
         <div class="panel architecture-shell reveal">
-          <div class="architecture-map" aria-label="Interactive high-level homelab architecture">
-            <button class="arch-node active" type="button" data-title="Cloudflare edge" data-detail="Public DNS, TLS, proxying, email routing, and protected access terminate at the edge before traffic reaches the lab.">
+          <div class="architecture-map" role="group" aria-label="Interactive high-level homelab architecture">
+            <button class="arch-node active" type="button" aria-controls="architecture-detail" data-title="Cloudflare edge" data-detail="Public DNS, TLS, proxying, email routing, and protected access terminate at the edge before traffic reaches the lab.">
               <small>Internet edge</small><strong>Cloudflare</strong><span>DNS, proxying, TLS, and protected external access.</span>
             </button>
-            <button class="arch-node" type="button" data-title="pfSense gateway" data-detail="pfSense is the network authority for routing, firewall policy, VLANs, DNS, certificates, VPN access, and reverse-proxy decisions.">
+            <button class="arch-node" type="button" aria-controls="architecture-detail" data-title="pfSense gateway" data-detail="pfSense is the network authority for routing, firewall policy, VLANs, DNS, certificates, VPN access, and reverse-proxy decisions.">
               <small>Gateway</small><strong>pfSense</strong><span>Firewalling, routing, VLANs, VPNs, DNS, and HAProxy.</span>
             </button>
-            <button class="arch-node" type="button" data-title="Segmented network core" data-detail="A 2.5 GbE core connects trusted systems while managed switching and firewall rules separate LAN, IoT, and guest traffic.">
+            <button class="arch-node" type="button" aria-controls="architecture-detail" data-title="Segmented network core" data-detail="A 2.5 GbE core connects trusted systems while managed switching and firewall rules separate LAN, IoT, and guest traffic.">
               <small>Core</small><strong>2.5 GbE + VLANs</strong><span>Managed switching, PoE devices, access points, and isolation.</span>
             </button>
-            <button class="arch-node" type="button" data-title="Compute and automation" data-detail="Proxmox hosts isolated LXC and VM workloads, while a dedicated Home Assistant machine handles automation, cameras, radios, and local intelligence.">
+            <button class="arch-node" type="button" aria-controls="architecture-detail" data-title="Compute and automation" data-detail="Proxmox hosts isolated LXC and VM workloads, while a dedicated Home Assistant machine handles automation, cameras, radios, and local intelligence.">
               <small>Compute</small><strong>Proxmox + HAOS</strong><span>Containers, virtual machines, automation, cameras, and GPU workloads.</span>
             </button>
-            <button class="arch-node" type="button" data-title="Storage and recovery" data-detail="About 16 TB of mirrored ZFS provides resilient bulk storage, SSDs handle latency-sensitive work, and Proxmox Backup Server protects virtualized workloads.">
+            <button class="arch-node" type="button" aria-controls="architecture-detail" data-title="Storage and recovery" data-detail="About 16 TB of mirrored ZFS provides resilient bulk storage, SSDs handle latency-sensitive work, and Proxmox Backup Server protects virtualized workloads.">
               <small>Data</small><strong>ZFS + backups</strong><span>~16 TB mirrored ZFS, SSD workloads, snapshots, and PBS.</span>
             </button>
           </div>
-          <div class="architecture-detail" aria-live="polite">
+          <p class="sr-only" role="status" id="architecture-status"></p>
+          <div class="architecture-detail" id="architecture-detail">
             <strong id="arch-title">Cloudflare edge</strong>
             <p id="arch-detail">Public DNS, TLS, proxying, email routing, and protected access terminate at the edge before traffic reaches the lab.</p>
           </div>
@@ -1455,7 +1456,7 @@
       </div>
     </section>
 
-    <section class="section" id="stack">
+    <section class="section" id="stack" tabindex="-1">
       <div class="shell">
         <div class="section-heading reveal">
           <h2>Technology stack.</h2>
@@ -1497,7 +1498,7 @@
       </div>
     </section>
 
-    <section class="section" id="case-studies">
+    <section class="section" id="case-studies" tabindex="-1">
       <div class="shell">
         <div class="section-heading reveal">
           <h2>Graduate data case studies.</h2>
@@ -1510,7 +1511,7 @@
             <h3>Beer and Breweries</h3>
             <p>Exploratory data analysis, statistical comparisons, geographic trends, data wrangling, visualization, and an interactive R Shiny application built from U.S. beer and brewery datasets.</p>
             <div class="card-meta"><span>R</span><span>ggplot2</span><span>Statistics</span><span>Shiny</span></div>
-            <a class="study-link" href="B-B-Case-Study.html">Read the study <span aria-hidden="true">→</span></a>
+            <a class="study-link" href="B-B-Case-Study.html">Read Beer and Breweries <span aria-hidden="true">→</span></a>
           </article>
 
           <article class="study-card reveal">
@@ -1518,13 +1519,13 @@
             <h3>Employee Attrition and Income Modeling</h3>
             <p>Employee-data analysis focused on attrition drivers, job-role trends, Naïve Bayes classification, and regression modeling for monthly income.</p>
             <div class="card-meta"><span>R</span><span>Naïve Bayes</span><span>Regression</span><span>EDA</span></div>
-            <a class="study-link" href="casestudy2-htmlmkdwn.html">Read the study <span aria-hidden="true">→</span></a>
+            <a class="study-link" href="casestudy2-htmlmkdwn.html">Read Employee Attrition and Income Modeling <span aria-hidden="true">→</span></a>
           </article>
         </div>
       </div>
     </section>
 
-    <section class="section" id="services">
+    <section class="section" id="services" tabindex="-1">
       <div class="shell">
         <div class="section-heading reveal">
           <h2>Lab access.</h2>
@@ -1536,14 +1537,14 @@
             <span class="service-status">Available</span>
             <h3>Home Assistant</h3>
             <p>Automation, device control, dashboards, cameras, energy, and household integrations.</p>
-            <a class="service-link" href="https://haos.sherga.net" target="_blank" rel="noopener noreferrer">Open service <span aria-hidden="true">↗</span></a>
+            <a class="service-link" href="https://haos.sherga.net" target="_blank" rel="noopener noreferrer">Open Home Assistant <span aria-hidden="true">↗</span></a>
           </article>
 
           <article class="service-card reveal">
             <span class="service-status">Available</span>
             <h3>File Browser</h3>
             <p>Authenticated access to shared files and selected homelab storage.</p>
-            <a class="service-link" href="https://cloud.sherga.net" target="_blank" rel="noopener noreferrer">Open service <span aria-hidden="true">↗</span></a>
+            <a class="service-link" href="https://cloud.sherga.net" target="_blank" rel="noopener noreferrer">Open File Browser <span aria-hidden="true">↗</span></a>
           </article>
 
           <article class="service-card reveal">
@@ -1561,7 +1562,7 @@
       </div>
     </section>
 
-    <section class="section" id="contact">
+    <section class="section" id="contact" tabindex="-1">
       <div class="shell">
         <div class="contact-panel reveal">
           <div>
@@ -1581,7 +1582,7 @@
   <footer class="site-footer">
     <div class="shell footer-row">
       <span>© <span id="year"></span> Matt Sherga. Built for sherga.net.</span>
-      <a href="#home">Back to top ↑</a>
+      <a href="#home">Back to top <span aria-hidden="true">↑</span></a>
     </div>
   </footer>
 
@@ -1591,49 +1592,66 @@
     const navLinks = document.querySelector('.nav-links');
     const navAnchors = document.querySelectorAll('.nav-links a');
 
+    const setMenuOpen = (open) => {
+      navLinks.classList.toggle('open', open);
+      menuButton.setAttribute('aria-expanded', String(open));
+    };
+
+    menuButton.hidden = false;
     menuButton.addEventListener('click', () => {
-      const isOpen = navLinks.classList.toggle('open');
-      menuButton.setAttribute('aria-expanded', String(isOpen));
-      menuButton.setAttribute('aria-label', isOpen ? 'Close navigation' : 'Open navigation');
+      setMenuOpen(menuButton.getAttribute('aria-expanded') === 'false');
     });
 
-    navAnchors.forEach((link) => {
-      link.addEventListener('click', () => {
-        navLinks.classList.remove('open');
-        menuButton.setAttribute('aria-expanded', 'false');
-        menuButton.setAttribute('aria-label', 'Open navigation');
-      });
+    menuButton.closest('nav').addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && navLinks.classList.contains('open')) {
+        menuButton.focus();
+        setMenuOpen(false);
+      }
+    });
+
+    document.addEventListener('focusin', (event) => {
+      if (!navLinks.contains(event.target) && event.target !== menuButton) {
+        setMenuOpen(false);
+      }
+      const header = menuButton.closest('header');
+      if (!header.contains(event.target) && !event.target.matches('.skip-link') &&
+          event.target.getBoundingClientRect().top < header.getBoundingClientRect().bottom) {
+        event.target.scrollIntoView({ block: 'start', behavior: 'instant' });
+      }
     });
 
     document.addEventListener('click', (event) => {
       if (!navLinks.contains(event.target) && !menuButton.contains(event.target)) {
-        navLinks.classList.remove('open');
-        menuButton.setAttribute('aria-expanded', 'false');
+        if (navLinks.classList.contains('open') && navLinks.contains(document.activeElement)) {
+          menuButton.focus();
+        }
+        setMenuOpen(false);
       }
     });
 
-    const revealObserver = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-          revealObserver.unobserve(entry.target);
-        }
+    navAnchors.forEach((link) => {
+      link.addEventListener('click', () => {
+        document.querySelector(link.hash).focus({ preventScroll: true });
+        setMenuOpen(false);
       });
-    }, { threshold: 0.12 });
-
-    document.querySelectorAll('.reveal').forEach((element) => revealObserver.observe(element));
+    });
 
     const sections = [...document.querySelectorAll('main section[id]')];
-    const activeLinkObserver = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        navAnchors.forEach((link) => {
-          link.classList.toggle('active', link.getAttribute('href') === `#${entry.target.id}`);
+    if ('IntersectionObserver' in window) {
+      const activeLinkObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          navAnchors.forEach((link) => {
+            const current = link.hash === `#${entry.target.id}`;
+            link.classList.toggle('active', current);
+            if (current) link.setAttribute('aria-current', 'location');
+            else link.removeAttribute('aria-current');
+          });
         });
-      });
-    }, { rootMargin: '-32% 0px -58% 0px' });
+      }, { rootMargin: '-32% 0px -58% 0px' });
 
-    sections.forEach((section) => activeLinkObserver.observe(section));
+      sections.forEach((section) => activeLinkObserver.observe(section));
+    }
 
     const architectureNodes = document.querySelectorAll('.arch-node');
     const architecturePanel = document.querySelector('.architecture-shell');
@@ -1656,18 +1674,20 @@
       node.addEventListener('click', () => {
         architectureNodes.forEach((item) => {
           item.classList.remove('active');
-          item.setAttribute('aria-expanded', 'false');
+          item.setAttribute('aria-pressed', 'false');
         });
         node.classList.add('active');
-        node.setAttribute('aria-expanded', 'true');
+        node.setAttribute('aria-pressed', 'true');
         architectureTitle.textContent = node.dataset.title;
         architectureDetail.textContent = node.dataset.detail;
         positionArchitectureDetail();
+        document.getElementById('architecture-status').textContent =
+          `${node.dataset.title}. ${node.dataset.detail}`;
       });
     });
 
     architectureNodes.forEach((node) => {
-      node.setAttribute('aria-expanded', String(node.classList.contains('active')));
+      node.setAttribute('aria-pressed', String(node.classList.contains('active')));
     });
 
     positionArchitectureDetail();

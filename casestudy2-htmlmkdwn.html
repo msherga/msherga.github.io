@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 
-<html>
+<html lang="en">
 
 <head>
 
@@ -12,7 +12,7 @@
 <meta name="author" content="Matt Sherga" />
 
 
-<title>Case Study 2 DDS</title>
+<title>Employee Attrition and Income Modeling</title>
 
 <script src="site_libs/jquery-1.11.3/jquery.min.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -250,9 +250,12 @@ $(document).ready(function () {
 
 
 
+  <link rel="stylesheet" href="accessibility.css">
+  <script src="accessibility.js" defer></script>
 </head>
 
-<body>
+<body class="case-study">
+<a class="skip-link" href="#main-content">Skip to study</a>
 
 
 <div class="container-fluid main-container">
@@ -260,15 +263,15 @@ $(document).ready(function () {
 
 
 
-<div class="navbar navbar-default  navbar-fixed-top" role="navigation">
+<div class="navbar navbar-default  navbar-fixed-top" role="navigation" aria-label="Primary navigation">
   <div class="container">
     <div class="navbar-header">
-      <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#navbar">
+      <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#navbar" aria-label="Menu" aria-controls="navbar" aria-expanded="false">
         <span class="icon-bar"></span>
         <span class="icon-bar"></span>
         <span class="icon-bar"></span>
       </button>
-      <a class="navbar-brand" href="index.html">My Website</a>
+      <a class="navbar-brand" href="index.html">Matt Sherga</a>
     </div>
     <div id="navbar" class="navbar-collapse collapse">
       <ul class="nav navbar-nav">
@@ -279,10 +282,10 @@ $(document).ready(function () {
   <a href="B-B-Case-Study.html">Case Study 1</a>
 </li>
 <li>
-  <a href="casestudy2-htmlmkdwn.html">Case Study 2</a>
+  <a href="casestudy2-htmlmkdwn.html" aria-current="page">Case Study 2</a>
 </li>
 <li>
-  <a href="About-Me.html">About</a>
+  <a href="index.html#about">About</a>
 </li>
       </ul>
       <ul class="nav navbar-nav navbar-right">
@@ -292,13 +295,14 @@ $(document).ready(function () {
   </div><!--/.container -->
 </div><!--/.navbar -->
 
+<main id="main-content" tabindex="-1">
 <div class="fluid-row" id="header">
 
 
 
-<h1 class="title toc-ignore">Case Study 2 DDS</h1>
-<h4 class="author">Matt Sherga</h4>
-<h4 class="date">8/15/2020</h4>
+<h1 class="title toc-ignore">Employee Attrition and Income Modeling</h1>
+<p class="author">Matt Sherga</p>
+<p class="date">8/15/2020</p>
 
 </div>
 
@@ -344,7 +348,7 @@ library(GGally)
 library(tidyverse)</code></pre>
 </div>
 <div id="eda-how-does-the-dataset-look" class="section level1">
-<h1>EDA How does the dataset look?</h1>
+<h2>EDA How does the dataset look?</h2>
 <div id="no-missing-values" class="section level3">
 <h3>No missing values</h3>
 </div>
@@ -356,11 +360,11 @@ set.seed(123)
 df1 &lt;- read.csv(&quot;CaseStudy2-data.csv&quot;)
 #any missing data? no
 missmap(df1)</code></pre>
-<p><img src="casestudy2-htmlmkdwn_files/figure-html/unnamed-chunk-2-1.png" width="672" /></p>
+<p><img src="casestudy2-htmlmkdwn_files/figure-html/unnamed-chunk-2-1.png" alt="Missing-data map. Every field in the employee dataset has a value." width="672" /></p>
 </div>
 </div>
 <div id="what-data-is-categorical" class="section level1">
-<h1>What data is categorical?</h1>
+<h2>What data is categorical?</h2>
 <pre class="r"><code>#learn more about it
 str(df1)</code></pre>
 <pre><code>## &#39;data.frame&#39;:    870 obs. of  36 variables:
@@ -824,7 +828,7 @@ factorcolumns&lt;- c(&quot;BusinessTravel&quot;, &quot;Department&quot;, &quot;E
 <table>
 <thead>
 <tr class="header">
-<th align="left">Factor Variables</th>
+<th scope="col" align="left">Factor Variables</th>
 </tr>
 </thead>
 <tbody>
@@ -886,9 +890,9 @@ factorcolumns&lt;- c(&quot;BusinessTravel&quot;, &quot;Department&quot;, &quot;E
 </table>
 </div>
 <div id="can-any-variables-be-confidently-removed" class="section level1">
-<h1>Can any variables be confidently removed?</h1>
+<h2>Can any variables be confidently removed?</h2>
 <div id="one-level-employeecount-over18-standardhours" class="section level2">
-<h2>One level: EmployeeCount, Over18, StandardHours</h2>
+<h3>One level: EmployeeCount, Over18, StandardHours</h3>
 <pre class="r"><code>dfsubset[,factorcolumns] &lt;- lapply(df1[,factorcolumns], as.factor)
 dffactors &lt;- dfsubset %&gt;% mutate_if(is.character,as.factor)
 #found factors with only one level. so these can be removed as they are not useful.
@@ -896,8 +900,8 @@ kable(sapply(dffactors, function(vals) length(unique(vals))), col.names = &quot;
 <table>
 <thead>
 <tr class="header">
-<th></th>
-<th align="right">Levels</th>
+<th scope="col"></th>
+<th scope="col" align="right">Levels</th>
 </tr>
 </thead>
 <tbody>
@@ -1052,7 +1056,7 @@ for (i in 1:length(dfnumbers)) {
   print(plot)
   
 }</code></pre>
-<p><img src="casestudy2-htmlmkdwn_files/figure-html/unnamed-chunk-6-1.png" width="672" /><img src="casestudy2-htmlmkdwn_files/figure-html/unnamed-chunk-6-2.png" width="672" /><img src="casestudy2-htmlmkdwn_files/figure-html/unnamed-chunk-6-3.png" width="672" /><img src="casestudy2-htmlmkdwn_files/figure-html/unnamed-chunk-6-4.png" width="672" /><img src="casestudy2-htmlmkdwn_files/figure-html/unnamed-chunk-6-5.png" width="672" /><img src="casestudy2-htmlmkdwn_files/figure-html/unnamed-chunk-6-6.png" width="672" /><img src="casestudy2-htmlmkdwn_files/figure-html/unnamed-chunk-6-7.png" width="672" /><img src="casestudy2-htmlmkdwn_files/figure-html/unnamed-chunk-6-8.png" width="672" /><img src="casestudy2-htmlmkdwn_files/figure-html/unnamed-chunk-6-9.png" width="672" /><img src="casestudy2-htmlmkdwn_files/figure-html/unnamed-chunk-6-10.png" width="672" /></p>
+<p><img src="casestudy2-htmlmkdwn_files/figure-html/unnamed-chunk-6-1.png" alt="Dot plot of mean age by job role." width="672" /><img src="casestudy2-htmlmkdwn_files/figure-html/unnamed-chunk-6-2.png" alt="Dot plot of mean daily rate by job role." width="672" /><img src="casestudy2-htmlmkdwn_files/figure-html/unnamed-chunk-6-3.png" alt="Dot plot of mean distance from home by job role." width="672" /><img src="casestudy2-htmlmkdwn_files/figure-html/unnamed-chunk-6-4.png" alt="Dot plot of mean employee number by job role." width="672" /><img src="casestudy2-htmlmkdwn_files/figure-html/unnamed-chunk-6-5.png" alt="Dot plot of mean hourly rate by job role." width="672" /><img src="casestudy2-htmlmkdwn_files/figure-html/unnamed-chunk-6-6.png" alt="Dot plot of mean monthly income by job role." width="672" /><img src="casestudy2-htmlmkdwn_files/figure-html/unnamed-chunk-6-7.png" alt="Dot plot of mean monthly rate by job role." width="672" /><img src="casestudy2-htmlmkdwn_files/figure-html/unnamed-chunk-6-8.png" alt="Dot plot of mean percent salary hike by job role." width="672" /><img src="casestudy2-htmlmkdwn_files/figure-html/unnamed-chunk-6-9.png" alt="Dot plot of mean total working years by job role." width="672" /><img src="casestudy2-htmlmkdwn_files/figure-html/unnamed-chunk-6-10.png" alt="Dot plot of mean years at company by job role." width="672" /></p>
 <pre class="r"><code>#Factor frequency counts per job role
 for (i in 1:length(dfothers)) {
   
@@ -1067,11 +1071,11 @@ for (i in 1:length(dfothers)) {
   print(factorplot)
   
 }</code></pre>
-<p><img src="casestudy2-htmlmkdwn_files/figure-html/unnamed-chunk-6-11.png" width="672" /><img src="casestudy2-htmlmkdwn_files/figure-html/unnamed-chunk-6-12.png" width="672" /><img src="casestudy2-htmlmkdwn_files/figure-html/unnamed-chunk-6-13.png" width="672" /><img src="casestudy2-htmlmkdwn_files/figure-html/unnamed-chunk-6-14.png" width="672" /><img src="casestudy2-htmlmkdwn_files/figure-html/unnamed-chunk-6-15.png" width="672" /><img src="casestudy2-htmlmkdwn_files/figure-html/unnamed-chunk-6-16.png" width="672" /><img src="casestudy2-htmlmkdwn_files/figure-html/unnamed-chunk-6-17.png" width="672" /><img src="casestudy2-htmlmkdwn_files/figure-html/unnamed-chunk-6-18.png" width="672" /><img src="casestudy2-htmlmkdwn_files/figure-html/unnamed-chunk-6-19.png" width="672" /><img src="casestudy2-htmlmkdwn_files/figure-html/unnamed-chunk-6-20.png" width="672" /><img src="casestudy2-htmlmkdwn_files/figure-html/unnamed-chunk-6-21.png" width="672" /><img src="casestudy2-htmlmkdwn_files/figure-html/unnamed-chunk-6-22.png" width="672" /><img src="casestudy2-htmlmkdwn_files/figure-html/unnamed-chunk-6-23.png" width="672" /><img src="casestudy2-htmlmkdwn_files/figure-html/unnamed-chunk-6-24.png" width="672" /><img src="casestudy2-htmlmkdwn_files/figure-html/unnamed-chunk-6-25.png" width="672" /><img src="casestudy2-htmlmkdwn_files/figure-html/unnamed-chunk-6-26.png" width="672" /><img src="casestudy2-htmlmkdwn_files/figure-html/unnamed-chunk-6-27.png" width="672" /><img src="casestudy2-htmlmkdwn_files/figure-html/unnamed-chunk-6-28.png" width="672" /></p>
+<p><img src="casestudy2-htmlmkdwn_files/figure-html/unnamed-chunk-6-11.png" alt="Stacked bar chart of employee counts by job role and attrition." width="672" /><img src="casestudy2-htmlmkdwn_files/figure-html/unnamed-chunk-6-12.png" alt="Stacked bar chart of employee counts by job role and business travel." width="672" /><img src="casestudy2-htmlmkdwn_files/figure-html/unnamed-chunk-6-13.png" alt="Stacked bar chart of employee counts by job role and department." width="672" /><img src="casestudy2-htmlmkdwn_files/figure-html/unnamed-chunk-6-14.png" alt="Stacked bar chart of employee counts by job role and education." width="672" /><img src="casestudy2-htmlmkdwn_files/figure-html/unnamed-chunk-6-15.png" alt="Stacked bar chart of employee counts by job role and education field." width="672" /><img src="casestudy2-htmlmkdwn_files/figure-html/unnamed-chunk-6-16.png" alt="Stacked bar chart of employee counts by job role and environment satisfaction." width="672" /><img src="casestudy2-htmlmkdwn_files/figure-html/unnamed-chunk-6-17.png" alt="Stacked bar chart of employee counts by job role and gender." width="672" /><img src="casestudy2-htmlmkdwn_files/figure-html/unnamed-chunk-6-18.png" alt="Stacked bar chart of employee counts by job role and job involvement." width="672" /><img src="casestudy2-htmlmkdwn_files/figure-html/unnamed-chunk-6-19.png" alt="Stacked bar chart of employee counts by job role and job level." width="672" /><img src="casestudy2-htmlmkdwn_files/figure-html/unnamed-chunk-6-20.png" alt="Stacked bar chart of employee counts by job role and job satisfaction." width="672" /><img src="casestudy2-htmlmkdwn_files/figure-html/unnamed-chunk-6-21.png" alt="Stacked bar chart of employee counts by job role and marital status." width="672" /><img src="casestudy2-htmlmkdwn_files/figure-html/unnamed-chunk-6-22.png" alt="Stacked bar chart of employee counts by job role and num companies worked." width="672" /><img src="casestudy2-htmlmkdwn_files/figure-html/unnamed-chunk-6-23.png" alt="Stacked bar chart of employee counts by job role and over time." width="672" /><img src="casestudy2-htmlmkdwn_files/figure-html/unnamed-chunk-6-24.png" alt="Stacked bar chart of employee counts by job role and performance rating." width="672" /><img src="casestudy2-htmlmkdwn_files/figure-html/unnamed-chunk-6-25.png" alt="Stacked bar chart of employee counts by job role and relationship satisfaction." width="672" /><img src="casestudy2-htmlmkdwn_files/figure-html/unnamed-chunk-6-26.png" alt="Stacked bar chart of employee counts by job role and stock option level." width="672" /><img src="casestudy2-htmlmkdwn_files/figure-html/unnamed-chunk-6-27.png" alt="Stacked bar chart of employee counts by job role and training times last year." width="672" /><img src="casestudy2-htmlmkdwn_files/figure-html/unnamed-chunk-6-28.png" alt="Stacked bar chart of employee counts by job role and work life balance." width="672" /></p>
 </div>
 </div>
 <div id="is-the-data-balanced" class="section level1">
-<h1>Is the data balanced?</h1>
+<h2>Is the data balanced?</h2>
 <div id="modeling-to-predict-attrition-needs-unbiased-data.-too-many-no-responses.-downsampled-to-fix." class="section level3">
 <h3>Modeling to predict attrition needs unbiased data. Too many “no” responses. Downsampled to fix.</h3>
 <pre class="r"><code>#check for uneven response variable
@@ -1079,8 +1083,8 @@ kable(table(dffactors$Attrition), col.names = c(&quot;Attrition&quot;, &quot;Tot
 <table>
 <thead>
 <tr class="header">
-<th align="left">Attrition</th>
-<th align="right">Total</th>
+<th scope="col" align="left">Attrition</th>
+<th scope="col" align="right">Total</th>
 </tr>
 </thead>
 <tbody>
@@ -1105,7 +1109,7 @@ downsamp &lt;- rbind(downsamp,dfYes)</code></pre>
 </div>
 </div>
 <div id="find-the-best-randomization-seed-for-splitting-our-data-into-training-and-test-sets-and-set-the-seed." class="section level1">
-<h1>Find the best randomization seed for splitting our data into training and test sets, and set the seed.</h1>
+<h2>Find the best randomization seed for splitting our data into training and test sets, and set the seed.</h2>
 <pre class="r"><code>#find best seed for splitting into train and test set
 cmloop &lt;- data.frame()
 for (i in 1:100) {
@@ -1144,10 +1148,10 @@ kable(maxmeans, col.names = c(&quot;Seed&quot;, &quot;Accuracy&quot;, &quot;Sens
 <table>
 <thead>
 <tr class="header">
-<th align="right">Seed</th>
-<th align="right">Accuracy</th>
-<th align="right">Sensitivity</th>
-<th align="right">Specificity</th>
+<th scope="col" align="right">Seed</th>
+<th scope="col" align="right">Accuracy</th>
+<th scope="col" align="right">Sensitivity</th>
+<th scope="col" align="right">Specificity</th>
 </tr>
 </thead>
 <tbody>
@@ -1161,7 +1165,7 @@ kable(maxmeans, col.names = c(&quot;Seed&quot;, &quot;Accuracy&quot;, &quot;Sens
 </table>
 </div>
 <div id="run-the-model." class="section level1">
-<h1>Run the model.</h1>
+<h2>Run the model.</h2>
 <div id="what-are-conditions-with-highest-probability-of-predicting-attrition-as-yes" class="section level3">
 <h3>What are conditions with highest probability of predicting Attrition as “yes”?</h3>
 </div>
@@ -1204,9 +1208,9 @@ kable(Topfactors, row.names = F)</code></pre>
 <table>
 <thead>
 <tr class="header">
-<th align="left">Factor</th>
-<th align="left">Level</th>
-<th align="right">Probability</th>
+<th scope="col" align="left">Factor</th>
+<th scope="col" align="left">Level</th>
+<th scope="col" align="right">Probability</th>
 </tr>
 </thead>
 <tbody>
@@ -1240,9 +1244,9 @@ kable(dfcm$table)</code></pre>
 <table>
 <thead>
 <tr class="header">
-<th></th>
-<th align="right">No</th>
-<th align="right">Yes</th>
+<th scope="col"></th>
+<th scope="col" align="right">No</th>
+<th scope="col" align="right">Yes</th>
 </tr>
 </thead>
 <tbody>
@@ -1268,9 +1272,9 @@ kable(dfcmtbl, row.name = F)</code></pre>
 <table>
 <thead>
 <tr class="header">
-<th align="right">Accuracy</th>
-<th align="right">Sensitivity</th>
-<th align="right">Specificity</th>
+<th scope="col" align="right">Accuracy</th>
+<th scope="col" align="right">Sensitivity</th>
+<th scope="col" align="right">Specificity</th>
 </tr>
 </thead>
 <tbody>
@@ -1284,7 +1288,7 @@ kable(dfcmtbl, row.name = F)</code></pre>
 </div>
 </div>
 <div id="predicted-classifications" class="section level1">
-<h1>Predicted Classifications</h1>
+<h2>Predicted Classifications</h2>
 <pre class="r"><code>#read in the competition dataset, and wrangle it like our original data but keep the ID column.
 compset &lt;- read.csv(&quot;CaseStudy2CompSet No Attrition.csv&quot;)
 
@@ -1302,8 +1306,8 @@ write.csv(compsetresults, file = &quot;Case2PredictionsSherga Attrition.csv&quot
 <table>
 <thead>
 <tr class="header">
-<th align="right">ID</th>
-<th align="left">Attrition</th>
+<th scope="col" align="right">ID</th>
+<th scope="col" align="left">Attrition</th>
 </tr>
 </thead>
 <tbody>
@@ -1335,12 +1339,12 @@ write.csv(compsetresults, file = &quot;Case2PredictionsSherga Attrition.csv&quot
 </table>
 </div>
 <div id="percentage-distribution-of-results" class="section level1">
-<h1>Percentage Distribution of Results</h1>
+<h2>Percentage Distribution of Results</h2>
 <pre class="r"><code>histogram(compsetresults$Attrition, xlab = &quot;Attrition Predictions&quot;, main = &quot;Classification Results&quot;,  col = &quot;green&quot;)</code></pre>
-<p><img src="casestudy2-htmlmkdwn_files/figure-html/unnamed-chunk-14-1.png" width="672" /></p>
+<p><img src="casestudy2-htmlmkdwn_files/figure-html/unnamed-chunk-14-1.png" alt="Predicted attrition percentages. Most employees are predicted to stay." width="672" /></p>
 </div>
 <div id="monthly-income-linear-model." class="section level1">
-<h1>Monthly Income linear model.</h1>
+<h2>Monthly Income linear model.</h2>
 <div id="initial-model-analyses-flag-insignificant-variables-on-each-run-so-they-can-be-removed." class="section level3">
 <h3>Initial model analyses flag insignificant variables on each run, so they can be removed.</h3>
 </div>
@@ -1416,8 +1420,8 @@ kable(predtbl)</code></pre>
 <table>
 <thead>
 <tr class="header">
-<th align="left">Predictors</th>
-<th align="right">P-Values</th>
+<th scope="col" align="left">Predictors</th>
+<th scope="col" align="right">P-Values</th>
 </tr>
 </thead>
 <tbody>
@@ -1470,7 +1474,7 @@ kable(predtbl)</code></pre>
 </div>
 </div>
 <div id="use-linear-model-to-make-prediction-on-test-set." class="section level1">
-<h1>Use linear model to make prediction on test set.</h1>
+<h2>Use linear model to make prediction on test set.</h2>
 <div id="rmse-tells-deviation-from-our-model-in-dollars." class="section level3">
 <h3>RMSE tells deviation from our model in dollars.</h3>
 </div>
@@ -1499,9 +1503,9 @@ kable(RMSEdf, col.names = c(&quot;Test RMSE&quot;, &quot;Train RMSE&quot;, &quot
 <table>
 <thead>
 <tr class="header">
-<th align="right">Test RMSE</th>
-<th align="right">Train RMSE</th>
-<th align="right">Full RMSE</th>
+<th scope="col" align="right">Test RMSE</th>
+<th scope="col" align="right">Train RMSE</th>
+<th scope="col" align="right">Full RMSE</th>
 </tr>
 </thead>
 <tbody>
@@ -1515,7 +1519,7 @@ kable(RMSEdf, col.names = c(&quot;Test RMSE&quot;, &quot;Train RMSE&quot;, &quot
 </div>
 </div>
 <div id="residual-plot" class="section level1">
-<h1>Residual Plot</h1>
+<h2>Residual Plot</h2>
 <div id="plot-predicted-values-vs-actual-to-observe-residuals-on-zero-line." class="section level3">
 <h3>Plot predicted values vs actual to observe residuals on zero line.</h3>
 </div>
@@ -1525,21 +1529,21 @@ kable(RMSEdf, col.names = c(&quot;Test RMSE&quot;, &quot;Train RMSE&quot;, &quot
 plot(lmpreds,testdf2$MonthlyIncome,
      xlab = &quot;Predicted Monthly Income&quot;,ylab = &quot;Actual Monthly Income&quot;, main = &quot;Linear Comparison of Predictions vs Actuals&quot;)
 abline(a = 0, b = 1)</code></pre>
-<p><img src="casestudy2-htmlmkdwn_files/figure-html/unnamed-chunk-18-1.png" width="672" /></p>
+<p><img src="casestudy2-htmlmkdwn_files/figure-html/unnamed-chunk-18-1.png" alt="Predicted versus actual monthly income for the test set." width="672" /></p>
 <pre class="r"><code>#plot model predictions compared to actuals, in order to see regression trend.
 plot(lmpredstrain,traindf2$MonthlyIncome,
      xlab = &quot;Predicted Monthly Income&quot;,ylab = &quot;Actual Monthly Income&quot;, main = &quot;Linear Comparison of Predictions vs Actuals&quot;)
 abline(a = 0, b = 1)</code></pre>
-<p><img src="casestudy2-htmlmkdwn_files/figure-html/unnamed-chunk-19-1.png" width="672" /></p>
+<p><img src="casestudy2-htmlmkdwn_files/figure-html/unnamed-chunk-19-1.png" alt="Predicted versus actual monthly income for the training set." width="672" /></p>
 <pre class="r"><code>#plot model predictions compared to actuals, in order to see regression trend.
 plot(lmpredfull,dffactors$MonthlyIncome,
      xlab = &quot;Predicted Monthly Income&quot;,ylab = &quot;Actual Monthly Income&quot;, main = &quot;Linear Comparison of Predictions vs Actuals&quot;)
 abline(a = 0, b = 1)</code></pre>
-<p><img src="casestudy2-htmlmkdwn_files/figure-html/unnamed-chunk-20-1.png" width="672" /></p>
+<p><img src="casestudy2-htmlmkdwn_files/figure-html/unnamed-chunk-20-1.png" alt="Predicted versus actual monthly income for the full dataset." width="672" /></p>
 </div>
 </div>
 <div id="predicted-monthly-incomes" class="section level1">
-<h1>Predicted Monthly Incomes</h1>
+<h2>Predicted Monthly Incomes</h2>
 <pre class="r"><code>#read in the competition dataset, and wrangle it like our original data but keep the ID column.
 salcompset &lt;- read_xlsx(&quot;CaseStudy2CompSet No Salary.xlsx&quot;)
 
@@ -1558,8 +1562,8 @@ write.csv(salcompsetresults, file = &quot;Case2PredictionsSherga Salary.csv&quot
 <table>
 <thead>
 <tr class="header">
-<th align="right">ID</th>
-<th align="right">MonthlyIncome</th>
+<th scope="col" align="right">ID</th>
+<th scope="col" align="right">MonthlyIncome</th>
 </tr>
 </thead>
 <tbody>
@@ -1591,25 +1595,26 @@ write.csv(salcompsetresults, file = &quot;Case2PredictionsSherga Salary.csv&quot
 </table>
 </div>
 <div id="percentage-distribution-of-results-1" class="section level1">
-<h1>Percentage Distribution of Results</h1>
+<h2>Percentage Distribution of Results</h2>
 <div id="similar-shape-to-downsampled-dataset." class="section level3">
 <h3>Similar shape to downsampled dataset.</h3>
 <pre class="r"><code>hist(salcompsetresults$MonthlyIncome, xlab = &quot;Monthly Income Predictions&quot;, main = &quot;Prediction Results&quot;,  col = &quot;green&quot;, prob = TRUE)
 lines(density(salcompsetresults$MonthlyIncome, adjust = 2))</code></pre>
-<p><img src="casestudy2-htmlmkdwn_files/figure-html/unnamed-chunk-23-1.png" width="672" /></p>
+<p><img src="casestudy2-htmlmkdwn_files/figure-html/unnamed-chunk-23-1.png" alt="Histogram and density curve of predicted monthly incomes." width="672" /></p>
 <pre class="r"><code>hist(downsamp2$MonthlyIncome, xlab = &quot;Source data&quot;, main = &quot;Downsampled Data Income&quot;,  col = &quot;green&quot;, prob = TRUE)
 lines(density(downsamp2$MonthlyIncome))</code></pre>
-<p><img src="casestudy2-htmlmkdwn_files/figure-html/unnamed-chunk-24-1.png" width="672" /></p>
+<p><img src="casestudy2-htmlmkdwn_files/figure-html/unnamed-chunk-24-1.png" alt="Histogram and density curve of monthly incomes in the downsampled source data, with a similar shape to the predictions." width="672" /></p>
 </div>
 </div>
 <div id="powerpoint-slides" class="section level1">
-<h1>PowerPoint Slides</h1>
+<h2>PowerPoint Slides</h2>
 <p><img src="slideimages/Slide1.JPG" alt="Slide 1" /> <img src="slideimages/Slide2.JPG" alt="Slide 2" /> <img src="slideimages/Slide3.JPG" alt="Slide 3" /> <img src="slideimages/Slide4.JPG" alt="Slide 4" /> <img src="slideimages/Slide5.JPG" alt="Slide 5" /> <img src="slideimages/Slide6.JPG" alt="Slide 6" /> <img src="slideimages/Slide7.JPG" alt="Slide 7" /> <img src="slideimages/Slide8.JPG" alt="Slide 8" /> <img src="slideimages/Slide9.JPG" alt="Slide 9" /> <img src="slideimages/Slide10.JPG" alt="Slide 10" /></p>
 </div>
 
 
 
 
+</main>
 </div>
 
 <script>
