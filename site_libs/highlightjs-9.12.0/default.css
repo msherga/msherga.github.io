@@ -92,14 +92,9 @@ body::before {
   height: 64px !important;
   padding: 21px 0 !important;
   color: var(--cs-text) !important;
-  font-size: 0 !important;
+  font-size: 1.0625rem !important;
   font-weight: 800 !important;
   letter-spacing: -0.025em;
-}
-
-.navbar-brand::before {
-  content: "Matt Sherga";
-  font-size: 17px;
 }
 
 .navbar-nav > li > a {
@@ -186,23 +181,8 @@ h1.title {
   letter-spacing: -0.055em;
 }
 
-/* Give the older generic title a more useful presentation without changing its source document. */
-.main-container:has(#description) h1.title {
-  font-size: 0 !important;
-}
-
-.main-container:has(#description) h1.title::after {
-  content: "Employee Attrition and Income Modeling";
-  display: block;
-  max-width: 900px;
-  font-size: clamp(2.6rem, 7vw, 5.7rem) !important;
-  font-weight: 800 !important;
-  line-height: 0.98 !important;
-  letter-spacing: -0.055em;
-}
-
-#header h4.author,
-#header h4.date {
+#header .author,
+#header .date {
   display: inline-block;
   margin: 0 16px 0 0 !important;
   color: var(--cs-muted) !important;
@@ -210,7 +190,7 @@ h1.title {
   font-weight: 600 !important;
 }
 
-#header h4.date::before {
+#header .date::before {
   content: "· ";
   color: var(--cs-accent);
 }
@@ -485,13 +465,13 @@ hr {
     border-radius: 20px;
   }
 
-  #header h4.author,
-  #header h4.date {
+  #header .author,
+  #header .date {
     display: block;
     margin: 4px 0 0 !important;
   }
 
-  #header h4.date::before {
+  #header .date::before {
     content: "";
   }
 

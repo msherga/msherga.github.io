@@ -100,27 +100,6 @@ const compatibilityHead = String.raw`
     animation: none !important;
   }
 
-  .effects-toggle {
-    position: fixed;
-    right: 14px;
-    bottom: 14px;
-    z-index: 999;
-    padding: 9px 12px;
-    color: #dce7f3;
-    background: rgba(7, 16, 29, 0.94);
-    border: 1px solid rgba(151, 184, 219, 0.24);
-    border-radius: 10px;
-    font: 650 0.78rem/1 system-ui, sans-serif;
-    cursor: pointer;
-  }
-
-  .effects-toggle:hover,
-  .effects-toggle:focus-visible {
-    color: #fff;
-    border-color: rgba(89, 216, 255, 0.55);
-    outline: none;
-  }
-
   /* Magic-word easter egg. */
   body.magic-lock {
     overflow: hidden;
@@ -198,6 +177,11 @@ const compatibilityHead = String.raw`
     animation: magic-boot 240ms steps(3, end) forwards;
   }
 
+  html[data-reduce-motion] .magic-overlay.is-open .magic-console {
+    opacity: 1;
+    transform: none;
+  }
+
   .magic-titlebar {
     display: flex;
     align-items: center;
@@ -268,7 +252,7 @@ const compatibilityHead = String.raw`
     z-index: 4;
     pointer-events: none;
     background: linear-gradient(100deg, transparent 44%, rgba(120, 255, 182, 0.05) 50%, transparent 56%);
-    animation: magic-scan 4.2s linear infinite;
+    animation: magic-scan 4.2s linear 1;
   }
 
   .magic-avatar-wrap,
@@ -287,7 +271,7 @@ const compatibilityHead = String.raw`
     position: relative;
     width: clamp(180px, 25vw, 250px);
     aspect-ratio: 0.92;
-    animation: magic-bob 1.5s steps(2, end) infinite;
+    animation: magic-bob 1.5s steps(2, end) 3;
   }
 
   .magic-hair {
@@ -366,7 +350,7 @@ const compatibilityHead = String.raw`
     height: 8px;
     background: #d8ffe0;
     border-radius: 50%;
-    animation: magic-blink 3.3s steps(1, end) infinite;
+    animation: magic-blink 3.3s steps(1, end) 1;
   }
 
   .magic-glasses::after {
@@ -445,7 +429,7 @@ const compatibilityHead = String.raw`
     line-height: 0.88;
     letter-spacing: -0.06em;
     text-shadow: 4px 0 0 rgba(57, 255, 141, 0.2);
-    animation: magic-glitch 1.6s steps(2, end) infinite;
+    animation: magic-glitch 1.6s steps(2, end) 3;
   }
 
   .magic-message {
@@ -591,8 +575,6 @@ const compatibilityHead = String.raw`
 </style>`;
 
 const compatibilityBody = String.raw`
-<button class="effects-toggle" id="effects-toggle" type="button" aria-pressed="false">Reduce effects</button>
-
 <div class="magic-overlay" id="magic-overlay" hidden>
   <div class="magic-backdrop" data-magic-close></div>
   <section class="magic-console" role="dialog" aria-modal="true" aria-labelledby="magic-title">
@@ -620,7 +602,7 @@ const compatibilityBody = String.raw`
         <p class="magic-command">C:\\SYSTEM\\SECURITY\\ACCESS.EXE</p>
         <h2 id="magic-title">Access denied</h2>
         <p class="magic-message"><span>Ah ah ah — you didn't say the magic word.</span></p>
-        <div class="magic-repeat" id="magic-repeat" aria-live="polite"></div>
+        <div class="magic-repeat" id="magic-repeat" aria-hidden="true"></div>
         <div class="magic-status">Private infrastructure remains safely unavailable.</div>
       </div>
     </div>
@@ -630,25 +612,6 @@ const compatibilityBody = String.raw`
 <script>
   (() => {
     const root = document.documentElement;
-    const button = document.getElementById('effects-toggle');
-
-    if (button) {
-      const update = () => {
-        const reduced = root.classList.contains('reduce-effects');
-        button.textContent = reduced ? 'Enable effects' : 'Reduce effects';
-        button.setAttribute('aria-pressed', String(reduced));
-      };
-
-      button.addEventListener('click', () => {
-        const reduced = root.classList.toggle('reduce-effects');
-        try {
-          localStorage.setItem('reduced-effects', String(reduced));
-        } catch (_) {}
-        update();
-      });
-
-      update();
-    }
 
     const overlay = document.getElementById('magic-overlay');
     const screen = document.getElementById('magic-screen');
@@ -680,11 +643,14 @@ const compatibilityBody = String.raw`
     let repeatTimer = null;
     let popupTimer = null;
     let talkingTimer = null;
+    let effectsTimeout = null;
+    let inertSiblings = [];
     let previousFocus = null;
     let repeatCount = 0;
     let popupCount = 0;
 
     const reducedMotion = () =>
+      root.hasAttribute('data-reduce-motion') ||
       root.classList.contains('reduce-effects') ||
       window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -692,6 +658,7 @@ const compatibilityBody = String.raw`
       window.clearInterval(repeatTimer);
       window.clearInterval(popupTimer);
       window.clearInterval(talkingTimer);
+      window.clearTimeout(effectsTimeout);
       repeatTimer = null;
       popupTimer = null;
       talkingTimer = null;
@@ -726,6 +693,9 @@ const compatibilityBody = String.raw`
       repeatCount = 0;
       popupCount = 0;
       overlay.hidden = false;
+      inertSiblings = Array.from(document.body.children).filter((element) =>
+        element !== overlay && !element.inert && !element.matches('script, style'));
+      inertSiblings.forEach((element) => { element.inert = true; });
       document.body.classList.add('magic-lock');
       requestAnimationFrame(() => overlay.classList.add('is-open'));
       if (closeButton) closeButton.focus();
@@ -737,6 +707,10 @@ const compatibilityBody = String.raw`
         repeatTimer = window.setInterval(addRepeatLine, 720);
         popupTimer = window.setInterval(addPopup, 1050);
         talkingTimer = window.setInterval(() => avatar.classList.toggle('talking'), 1150);
+        effectsTimeout = window.setTimeout(() => {
+          clearTimers();
+          avatar.classList.remove('talking');
+        }, 4000);
       }
     };
 
@@ -748,6 +722,7 @@ const compatibilityBody = String.raw`
       document.body.classList.remove('magic-lock');
       window.setTimeout(() => {
         overlay.hidden = true;
+        inertSiblings.forEach((element) => { element.inert = false; });
         screen.querySelectorAll('.magic-popup').forEach((popup) => popup.remove());
         if (previousFocus && typeof previousFocus.focus === 'function') previousFocus.focus();
       }, reducedMotion() ? 0 : 180);
@@ -766,7 +741,12 @@ const compatibilityBody = String.raw`
     });
 
     document.addEventListener('keydown', (event) => {
-      if (event.key === 'Escape' && !overlay.hidden) closeOverlay();
+      if (overlay.hidden) return;
+      if (event.key === 'Escape') closeOverlay();
+      if (event.key === 'Tab') {
+        event.preventDefault();
+        closeButton.focus();
+      }
     });
   })();
 </script>`;
